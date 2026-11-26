@@ -2,7 +2,9 @@ import React from 'react'
 
 const SharedFile = () => {
   return (
-    <div></div>
+    <div>
+      
+    </div>
   )
 }
 
