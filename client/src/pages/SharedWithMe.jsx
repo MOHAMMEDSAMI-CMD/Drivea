@@ -6,4 +6,4 @@ const SharedWithMe = () => {
   )
 }
 
-export default SharedWithMe
+export default SharedWithMe;
