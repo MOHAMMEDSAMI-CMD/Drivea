@@ -105,7 +105,7 @@ export const AppProvider = ({children})=>{
              }
 
         }
-    },[user, currentFolderId, searchQuery, sortBy ])
+    },[user, currentFolderId, searchQuery, sortBy])
 
     const value = {
         user, setUser, login, register, logout,
