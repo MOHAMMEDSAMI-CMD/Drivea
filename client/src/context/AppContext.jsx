@@ -75,7 +75,7 @@ export const AppProvider = ({children})=>{
 
     const logout = async ()=>{
         try {
-            await api.post('/api/auth/logout')
+            await api.post('/api/auth/logout');
             setUser(null)
             toast.success("Logged out ")
         } catch (error) {
@@ -83,29 +83,57 @@ export const AppProvider = ({children})=>{
         }
     }
 
-    const fetchDriveContent = useCallback(()=>{
-        async (folderId = currentFolderId, search = searchQuery, sort = sortBy)=>{
-             if(!user) return;
-             setIsDriveLoading(true);
-             try {
-                const parentParam = folderId || "null";
-                const [folderRes, fileRes, detailRes] = await Promise.all([
-                    api.get('/api/folders', {params: {parent_id: parentParam}}),
-                    api.get('/api/files', {params: {folder_id: parentParam, search, sort}}),
-                    folderId ? api.get(`/api/folders/${folderId}`) : null,
-                ])
 
-                setFolders(folderRes.data.folders);
-                setFiles(fileRes.data.files);
-                setBreadcrumbs(detailRes?.data?.breadcrumbs || ROOT_BREADCRUMB)
-             } catch (error) {
-                toast.error("Error loading  drive contents");
-             } finally{
-                setIsDriveLoading(false)
-             }
 
+
+const fetchDriveContent = useCallback(
+    async (
+        folderId = currentFolderId,
+        search = searchQuery,
+        sort = sortBy
+    ) => {
+        if (!user) return;
+
+        setIsDriveLoading(true);
+
+        try {
+            const parentParam = folderId || "null";
+
+            const [folderRes, fileRes, detailRes] = await Promise.all([
+                api.get("/api/folders", {
+                    params: { parent_id: parentParam }
+                }),
+
+                api.get("/api/files", {
+                    params: {
+                        folder_id: parentParam,
+                        search,
+                        sort
+                    }
+                }),
+
+                folderId
+                    ? api.get(`/api/folders/${folderId}`)
+                    : Promise.resolve(null)
+            ]);
+
+            setFolders(folderRes.data.folders || []);
+            setFiles(fileRes.data.files || []);
+
+            setBreadcrumbs(
+                detailRes?.data?.breadcrumbs || ROOT_BREADCRUMB
+            );
+
+        } catch (error) {
+            console.error("Drive Error:", error);
+            toast.error(getErrMsg(error, "Error loading drive contents"));
+        } finally {
+            setIsDriveLoading(false);
         }
-    },[user, currentFolderId, searchQuery, sortBy])
+    },
+    [user, currentFolderId, searchQuery, sortBy]
+);
+
 
     const value = {
         user, setUser, login, register, logout,
