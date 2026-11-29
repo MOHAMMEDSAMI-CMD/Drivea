@@ -1,29 +1,41 @@
-import React, {useState} from 'react';
-import { Outlet} from 'react-router-dom';
+
+import React, { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
 const DashboardLayout = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isCreateFolderOpen, setIsCreateFolderOpen] = useState(false);
+
   return (
-    <div className='min-h-screen bg-slate-50 text-slate-900 flex flex-col'>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+
       {/* Sidebar */}
-      <Sidebar isMobileOpen={isMobileOpen}
-      setIsMobileOpen={setIsMobileOpen} onCreateFolderClick={()=> setIsCreateFolderOpen(true)}/>
+      <Sidebar
+        isMobileOpen={isMobileOpen}
+        setIsMobileOpen={setIsMobileOpen}
+        onCreateFolderClick={() => setIsCreateFolderOpen(true)}
+      />
 
-      {/* Main Content Workspace */}
-      <div className='md:pl-64 flex flex-col flex-1'>
-           {/* header */}
-           <Header onMobileMenuToogle={()=> setIsMobileOpen
-            (!isMobileOpen)}/>
+      {/* Main Workspace */}
+      <div className="md:ml-64 min-h-screen flex flex-col">
 
-           <main>
-            <Outlet/>
-           </main>
+        {/* Header */}
+        <Header
+          onMobileMenuToogle={() =>
+            setIsMobileOpen(!isMobileOpen)
+          }
+        />
+
+        {/* Page Content */}
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+          <Outlet />
+        </main>
+
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DashboardLayout
+export default DashboardLayout;
