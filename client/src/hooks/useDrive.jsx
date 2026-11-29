@@ -1,5 +1,6 @@
 import toast from 'react-hot-toast';
 import { useApp } from '../context/AppContext';
+import api from '../assets/api'
 
 
 const isFolderItem = (item)=> item?.item_type === "folder" || (!item?.mime_type && item?.path !==undefined)
@@ -65,16 +66,41 @@ export function useDrive(){
             )
 
         // Polymorphic operations (accepts file or folder item / id)
-        const renameItem = (item, newName)=>{
-            const isFolder = isFolderItem(item);
-            const endpoint = isFolder ? "folders" : "files";
-            const id = item.id || item;
-            return runAction(
-                api.patch(`/api/${endpoint}/${id}/rename`, {name: newName}),
-                `${isFolder ? "Folder" : "File"} renamed.`, "Error renaming item.", ()=> 
-                    fetchDriveContent()
-            )
-        }
+        // const renameItem = (item, newName)=>{
+        //     const isFolder = isFolderItem(item);
+        //     const endpoint = isFolder ? "folders" : "files";
+        //     const id = item.id || item || item._id;
+        //     return runAction(
+        //         api.patch(`/api/${endpoint}/${id}/rename`, {name: newName}),
+        //         `${isFolder ? "Folder" : "File"} renamed.`, "Error renaming item.", ()=> 
+        //             fetchDriveContent(currentFolderId)
+        //     )
+        // }
+
+        const renameItem = async (item, newName) => {
+    const isFolder = isFolderItem(item);
+    const endpoint = isFolder ? "folders" : "files";
+    const id = item.id || item._id;
+
+    if (!id) {
+        toast.error("Invalid file or folder ID");
+        return false;
+    }
+
+    const success = await runAction(
+        api.patch(`/api/${endpoint}/${id}/rename`, {
+            name: newName
+        }),
+        `${isFolder ? "Folder" : "File"} renamed successfully.`,
+        "Error renaming item."
+    );
+
+    if (success) {
+        await fetchDriveContent(currentFolderId);
+    }
+
+    return success;
+};
 
         const moveItem = (item, targetFolderId)=>{
           const isFolder = isFolderItem(item);
@@ -137,3 +163,9 @@ export function useDrive(){
 
     
 }
+
+
+
+
+
+

@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import api from "../config/api";
+import api from '../assets/api'
 import toast from "react-hot-toast";
 import {useContext, useState, useCallback} from "react";
 import {useEffect} from "react";
