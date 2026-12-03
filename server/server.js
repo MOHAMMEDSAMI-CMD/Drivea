@@ -26,8 +26,8 @@ app.get("/", (req, res)=>{
 // App API Routes
 app.use("/api/auth", authRouter)
 app.use("/api/folders", folderRouter)
-pp.use("/api/files", fileRouter)
-pp.use("/api/trash", trashRouter)
+app.use("/api/files", fileRouter)
+app.use("/api/trash", trashRouter)
 
 
 // Error Handling Middleware
