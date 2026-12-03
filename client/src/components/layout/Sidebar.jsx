@@ -71,7 +71,7 @@ const Sidebar = ({ onCreateFolderClick, isMobileOpen, setIsMobileOpen }) => {
                        <DropdownItem icon={HardDriveUploadIcon} onClick={()=> fileInputRef.current?.click()}>
                           Upload Files
                        </DropdownItem>
-                       <DropdownItem icon={FolderPlusIcon} onClick={()=> fileInputRef.current?.click()}>
+                       <DropdownItem icon={FolderPlusIcon} onClick={onCreateFolderClick}>
                           New Folder
                        </DropdownItem>
                     </Dropdown>

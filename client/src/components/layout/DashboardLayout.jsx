@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import CreateModalFolder from '../folders/CreateModalFolder';
 
 const DashboardLayout = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -34,6 +35,9 @@ const DashboardLayout = () => {
         </main>
 
       </div>
+
+      {/* Create Folder Modal */}
+      <CreateModalFolder isOpen={isCreateFolderOpen} onClose={()=> setIsCreateFolderOpen(false)}/>
     </div>
   );
 };
