@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { initDB } from './config/db.js';
 import authRouter from "./routes/authRoutes.js";
+import folderRouter from "./routes/folderRoutes.js";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.get("/", (req, res)=>{
 
 // App API Routes
 app.use("/api/auth", authRouter)
+app.use("/api/folders", folderRouter)
 
 
 // Error Handling Middleware

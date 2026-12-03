@@ -1,5 +1,5 @@
 import express from 'express'
-import { getMe, loginUser, logoutUser, registerUser } from '../controllers/authcontroller.js';
+import { getMe, loginUser, logoutUser, registerUser } from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 
 const authRouter = express.Router();
