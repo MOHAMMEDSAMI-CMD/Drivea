@@ -3,6 +3,7 @@ import 'dotenv/config';
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { initDB } from './config/db.js';
+import authRouter from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -18,6 +19,9 @@ app.use(express.json({limit: "100mb"}))
 app.get("/", (req, res)=>{
     res.send("Server is Runnimg")
 })
+
+// App API Routes
+app.use("/api/auth", authRouter)
 
 
 // Error Handling Middleware
