@@ -81,3 +81,36 @@ export const permanentDeleteFolderHierarchy = async (folderId, ownerId) => {
       await adjustUserStorage(ownerId, -totlFreedSize);
     }
 }
+
+
+// Permanently delete a single file.
+export const permanentDeleteFileRecord = async (file, ownerId) => {
+    await Promise.all([deleteFromStorage(file.s3_key), cleanupShareLinks([file.id],[]), 
+sql`DELETE FROM files WHERE id = ${file.id}`])
+await adjustUserStorage(ownerId, -Number(file.size))
+}
+
+// Permanently empty user's trash bin.
+export const emptyTrashHierarchy = async (ownerId) => {
+    const [trashFiles, trashFolders] = await Promise.all([
+        sql`SELECT id, s3_key, size FROM files WHERE owner_id = ${ownerId} AND is_trashed = true`,
+        sql`SELECT id FROM folders WHERE owner_id = ${ownerId} AND is_trashed = true`,
+
+    ]);
+
+    const s3Keys = trashedFiles.map((f)=> f.s3_key)
+    const totalFreedBytes = trashedFiles.reduce((acc, f)=> acc + Number(f.size), 0);
+    const trashedFileIds = trashedFiles.map((f)=>f.id)
+    const trashedFolderIds = trashFolders.map((f)=>f.id)
+
+    await Promise.all([
+        s3Keys.length > 0 ? deleteMultipleFromStorage(s3Keys) : Promise.resolve(),
+        cleanupShareLinks(trashedFileIds, trashedFolderIds),
+        sql`DELETE FROM files WHERE owner_id = ${ownerId} AND is_trashed = true`,
+        sql`DELETE FROM folders WHERE owner_id = ${ownerId} AND is_trashed = true`,
+    ]);
+
+    if(totalFreedBytes > 0){
+        await adjustUserStorage(ownerId, -totalFreedBytes)
+    }
+}

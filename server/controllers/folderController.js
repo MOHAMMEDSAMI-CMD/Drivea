@@ -249,7 +249,7 @@ export const permanentDeleteFolder = async (req, res) => {
             return res.status(404).json({ error: "Folder not found." });
         }
 
-       await permanentDeleteFolderHierarchy(older.id, req.user.id)
+       await permanentDeleteFolderHierarchy(folder.id, req.user.id)
         return res.status(200).json({message: "Folder permanently deleted."})
     
     } catch (error) {
