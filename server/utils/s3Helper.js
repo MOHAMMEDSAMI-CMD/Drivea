@@ -47,6 +47,7 @@ export const deleteFromStorage = async (key) => {
             await client.send(new DeleteObjectCommand({Bucket: BUCKET_NAME, Key: key}));
         } catch (fallbackErr){
             console.log("[Storage Delete Error]:", fallbackErr.message);
+            throw fallbackErr;
         }
     }
 }

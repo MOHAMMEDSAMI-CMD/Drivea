@@ -1,4 +1,4 @@
-import { deleteMultipleFromStorage } from "../utils/s3Helper.js";
+import { deleteFromStorage, deleteMultipleFromStorage } from "../utils/s3Helper.js";
 
 // Get all documendant folder IDs for a given folder including the root folder ID itself.
 export const getFolderHierarchyIds = async (folderId, ownerId) => {

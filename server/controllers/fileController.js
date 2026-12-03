@@ -89,7 +89,7 @@ export const uploadFiles = async (req, res) => {
                 AND (${isSearch}::boolean = true AND name ILIKE ${pattern} OR ${isSearch}
             ::boolean = false AND folder_id IS NOT DISTINCT FROM ${targetFolderId})
             ORDER BY ${sql.unsafe(orderBy)}
-            IMIT ${limitNum} OFFSET ${offset}`,
+            LIMIT ${limitNum} OFFSET ${offset}`,
 
             sql`SELECT COUNT(*)::int AS total FROM files
             WHERE owner_id = ${req.user.id} AND is_trashed = false
