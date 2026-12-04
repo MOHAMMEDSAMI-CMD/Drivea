@@ -17,7 +17,7 @@ const App = () => {
       <Routes>
         <Route path="/login" element={<Login mode="login" />} />
         <Route path="/register" element={<Login mode="register" />} />
-        <Route path="/share/:token" element={<SharedWithMe/>} />
+        <Route path="/s/:token" element={<SharedWithMe/>} />
 
          {/* Private Routes */}
         <Route element={<ProtectedRoute />}>
