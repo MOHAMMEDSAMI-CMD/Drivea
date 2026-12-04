@@ -28,13 +28,13 @@ function TrashItemCard({ item, isFolder, onRestore, onDelete }) {
       </div>
       <div className='flex items-center gap-1 shrink-0'>
         <button className='p-1.5 rounded-lg text-slate-500 hover:text-emerald-600
-        hover:bg-emerald-50 transition' title='Restore' onClick={()=> onRestore(item)}>
-          <RotateCcwIcon className='size-4'/>
+        hover:bg-emerald-50 transition' title='Restore' onClick={() => onRestore(item)}>
+          <RotateCcwIcon className='size-4' />
         </button>
 
         <button className='p-1.5 rounded-lg text-slate-500 hover:text-red-600
-        hover:bg-red-50 transition' title='Delete permanently' onClick={()=> onDelete(item)}>
-          <TrashIcon className='size-4'/>
+        hover:bg-red-50 transition' title='Delete permanently' onClick={() => onDelete(item)}>
+          <TrashIcon className='size-4' />
         </button>
       </div>
     </div>
@@ -77,12 +77,12 @@ const Trash = () => {
   }
 
   const handleAction = async (actionFn, item, isFolder) => {
-    const ok = await actionFn({id: item.id, item_type: isFolder ? "folder" : "file"})
-    if(ok){
-      setTrash((prev)=>(
+    const ok = await actionFn({ id: item.id, item_type: isFolder ? "folder" : "file" })
+    if (ok) {
+      setTrash((prev) => (
         {
-          files: isFolder ? prev.files : prev.files.filter((f)=> f.id !== item.id),
-          folders: isFolder ? prev.folders.filter((f)=> f.id !== item.id) : prev.folders
+          files: isFolder ? prev.files : prev.files.filter((f) => f.id !== item.id),
+          folders: isFolder ? prev.folders.filter((f) => f.id !== item.id) : prev.folders
         }
       ))
     }
@@ -92,20 +92,20 @@ const Trash = () => {
     fetchTrash()
   }, [])
 
-const handleEmptyTrash = async (params) => {
-  setIsEmptying(true)
-  try {
-    await api.post('/api/trash/empty')
-    toast.success("Trash emptied.")
-    setTrash({files: [], folders: []})
-    await refreshUser()
-  } catch{
-     toast.error("Error emptying trash.");
-  } finally{
-    setIsEmptying(false);
-    setShowEmptyConfirm(false);
+  const handleEmptyTrash = async () => {
+    setIsEmptying(true)
+    try {
+      await api.post('/api/trash/empty')
+      toast.success("Trash emptied.")
+      setTrash({ files: [], folders: [] })
+      await refreshUser()
+    } catch {
+      toast.error("Error emptying trash.");
+    } finally {
+      setIsEmptying(false);
+      setShowEmptyConfirm(false);
+    }
   }
-}
 
   const hasItems = files.length > 0 || folders.length > 0
 
@@ -167,11 +167,13 @@ const handleEmptyTrash = async (params) => {
                 <div className='grid grid-cols-1 sm:grid-cols-2
               md:grid-cols-3 gap-4'>
                   {items.map((item) => (
-                    <TrashItemCard key={item._id}
-                    item={item}
-                    isFolder={isFolder}
-                    onRestore={(it)=> handleAction(restoreItem, it, isFolder)}
-                    onDelete={(it)=> handleAction(permanentDeleteItem, it, isFolder)}/>
+                    <TrashItemCard
+                      key={`${isFolder ? "folder" : "file"}-${item.id}`}
+                      item={item}
+                      isFolder={isFolder}
+                      onRestore={(it) => handleAction(restoreItem, it, isFolder)}
+                      onDelete={(it) => handleAction(permanentDeleteItem, it, isFolder)}
+                    />
                   ))}
                 </div>
               </div>
@@ -179,7 +181,7 @@ const handleEmptyTrash = async (params) => {
 
           }
 
-          <ConfirmDialog isOpen={showEmptyConfirm} onClose={() => setShowEmptyConfirm(false)} 
+          <ConfirmDialog isOpen={showEmptyConfirm} onClose={() => setShowEmptyConfirm(false)}
             onConfirm={handleEmptyTrash} title='Empty Trash?' message=' All items in 
             trash will be permanently deleted. This action cannot be undone.'
             confirmText='Empty Trash' isLoading={isEmptying} />

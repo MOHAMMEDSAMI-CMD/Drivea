@@ -8,7 +8,7 @@ folderRouter.use(protect)
 
 folderRouter.post("/", createFolder)
 folderRouter.get("/", getFolders)
-folderRouter.post("/:id", getFolderDetails)
+folderRouter.get("/:id", getFolderDetails)
 folderRouter.patch("/:id/rename", renameFolder)
 folderRouter.patch("/:id/move", moveFolder)
 folderRouter.delete("/:id", softDeleteFolder)

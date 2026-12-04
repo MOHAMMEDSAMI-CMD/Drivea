@@ -14,7 +14,7 @@ fileRouter.get("/:id/preview", getFilePreviewUrl)
 fileRouter.patch("/:id/rename", renameFile)
 fileRouter.patch("/:id/move", moveFile)
 fileRouter.delete("/:id", softDeleteFile)
-fileRouter.post("/:id", restoreFile)
+fileRouter.post("/:id/restore", restoreFile)
 fileRouter.delete("/:id/permanent", permanentDeleteFile)
 
 export default fileRouter;

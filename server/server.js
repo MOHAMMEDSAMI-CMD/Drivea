@@ -13,7 +13,7 @@ const app = express();
 
 // CORS configuration
 const allowedOrigins = process.env.ORIGINS.split(",")
-app.use(cors({origin: allowedOrigins, credentianls: true}))
+app.use(cors({origin: allowedOrigins, credentials: true}))
 
 // Middlewares
 app.use(cookieParser())
